@@ -137,3 +137,46 @@ We use grunt-autoprefixer as a pre-commit tool to easily manage necessary browse
     margin: 0px 0px 20px 0px;
 }
 ```
+
+## 5. Media Queries
+
+Media queries allow us to gracefully degrade the DOM for different screen sizes. If you are adding any, be sure to test above and below the break-point you are targeting.
+
+* It is generally advisable to keep media queries grouped by media at the bottom of the stylesheet.
+* Rule sets for media queries should be indented one level in.
+
+####### Example
+```css
+@media all and (max-width: 699px) and (min-width: 520px) {
+ 
+        /* Your selectors */
+}
+```
+
+## 6. Commenting
+
+* Comment, and comment liberally. If there are concerns about file size, utilize minified files and the SCRIPT_DEBUG constant. Long comments should manually break the line length at 80 characters.
+* Section/subsection headers should have newlines before and after. Inline comments should not have empty newlines separating the comment from the item to which it relates.
+
+####### For sections and subsections:
+```css
+/**
+* #.# Section title
+*
+* Description of section, whether or not it has media queries, etc.
+*/
+ 
+.selector {
+    float: left;
+}
+```
+
+####### For inline:
+```css
+/* This is a comment about this selector */
+ 
+.another-selector {
+    position: absolute;
+    top: 0 !important; /* I should explain why this is so !important */
+}
+```
